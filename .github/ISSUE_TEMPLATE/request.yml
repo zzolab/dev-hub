@@ -1,0 +1,22 @@
+name: 자료 요청
+description: 허브에 없는 자료를 다른 선생님들께 요청합니다
+title: "[요청] "
+labels: ["요청"]
+body:
+  - type: input
+    id: env
+    attributes:
+      label: 사용 환경
+      placeholder: 예) Python 3.12, FastAPI, Render 배포
+    validations:
+      required: true
+  - type: textarea
+    id: need
+    attributes:
+      label: 필요한 자료와 상황
+    validations:
+      required: true
+  - type: textarea
+    id: searched
+    attributes:
+      label: 이미 찾아본 노트

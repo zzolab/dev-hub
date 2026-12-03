@@ -1,0 +1,6 @@
+_site/
+__pycache__/
+.DS_Store
+.obsidian/workspace*.json
+.obsidian/cache
+.claude/

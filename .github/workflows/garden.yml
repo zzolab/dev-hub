@@ -1,0 +1,59 @@
+name: garden
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 21 * * *"   # 매일 한국 시간 06:00에 신선도와 좋아요 재계산
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml markdown
+      - name: notes/ 밖의 변경 확인
+        run: |
+          outside=$(git diff --name-only origin/${{ github.base_ref }}...HEAD | grep -v '^notes/' || true)
+          if [ -n "$outside" ]; then
+            echo "::warning::notes/ 밖의 파일이 바뀌었습니다. 큐레이터 확인이 필요합니다:"
+            echo "$outside"
+          fi
+      - run: python scripts/garden.py validate
+
+  build:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml markdown
+      - run: python scripts/garden.py build --out _site
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HUB_CREATE_ISSUES: "1"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4

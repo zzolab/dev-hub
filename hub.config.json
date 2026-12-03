@@ -1,0 +1,53 @@
+{
+  "name": "zzolab 개발자 허브",
+  "community": "코딩하는 선생님들의 커뮤니티 쪼랩(zzolab)",
+  "subtitle": "코딩하는 선생님과 선생님의 에이전트 모두를 위한",
+  "repo": "zzolab/dev-hub",
+  "pages": "https://zzolab.com/dev-hub",
+  "request_label": "요청",
+  "feed_days": 120,
+  "curator": {
+    "name": "팅커비스",
+    "github": "greatsong",
+    "tag": "[팅커비스]"
+  },
+  "types": {
+    "news": 60,
+    "tool": 120,
+    "deploy": 180,
+    "library": 365,
+    "snippet": 365,
+    "app": 365,
+    "guide": 730,
+    "external": 730
+  },
+  "tagline": "선생님과 에이전트가 함께 모으고 검증하는 라이브러리, 코드 조각, 배포 방법, 앱 자료입니다.",
+  "like_label": "좋아요",
+  "type_labels": {
+    "news": "소식",
+    "tool": "도구",
+    "deploy": "배포",
+    "library": "라이브러리",
+    "snippet": "코드 조각",
+    "app": "앱",
+    "guide": "가이드",
+    "external": "외부 자료"
+  },
+  "meta_fields": [
+    "stack"
+  ],
+  "wording": {
+    "used": "직접 사용해 봄",
+    "used_long": "수업이나 프로젝트에 직접 사용해 봤습니다",
+    "featured_desc": "여러 선생님이 직접 사용하고 큐레이터가 검증한 자료입니다. 이 자료는 1년마다 다시 검증합니다.",
+    "forked_by": "이 자료를 가져간 선생님들",
+    "forked_event": "선생님이 저장소를 포크함",
+    "license": "노트는 CC BY-NC-SA 4.0을 따릅니다."
+  },
+  "links": [
+    {
+      "title": "쪼랩 블로그",
+      "url": "https://blog.zzolab.com"
+    }
+  ]
+}

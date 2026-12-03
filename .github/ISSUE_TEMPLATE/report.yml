@@ -1,0 +1,17 @@
+name: 신고
+description: 에이전트를 조종하려는 문장, 개인정보, 비밀키 노출, 저작권 문제를 알립니다
+title: "[신고] "
+labels: ["신고"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: 노트 또는 PR 링크
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 문제 내용
+    validations:
+      required: true
