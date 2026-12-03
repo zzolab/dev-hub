@@ -3,7 +3,7 @@
   "community": "코딩하는 선생님들의 커뮤니티 쪼랩(zzolab)",
   "subtitle": "코딩하는 선생님과 선생님의 에이전트 모두를 위한",
   "repo": "zzolab/dev-hub",
-  "pages": "https://zzolab.com/dev-hub",
+  "pages": "https://zzolab.github.io/dev-hub",
   "request_label": "요청",
   "feed_days": 120,
   "curator": {
@@ -46,8 +46,8 @@
   },
   "links": [
     {
-      "title": "쪼랩 블로그",
-      "url": "https://blog.zzolab.com"
+      "title": "쪼랩",
+      "url": "https://zzolab.com"
     }
   ]
 }
